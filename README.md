@@ -82,6 +82,24 @@ The "Test" button beside the field tells you whether the path is right. It runs
 `qmd --version` just as the plugin would run `qmd`, and answers
 `Found QMD 2.8.3.` when all is well.
 
+## Cleaning up the index
+
+Run `qmd cleanup` in a terminal now and then. When a note changes, QMD indexes
+the new version but keeps the old version's text and embeddings, and it keeps a
+deleted note's too. They never show up in results, but the index grows with
+every change. The plugin does not clean them up for you, because `qmd cleanup`
+works on the whole index, not only on the vault's collection.
+
+```sh
+qmd status             # an "Orphaned" line shows how much has built up
+qmd cleanup --dry-run  # what it would remove, without removing anything
+qmd cleanup
+```
+
+Besides the old versions, `qmd cleanup` empties QMD's cache of query expansions
+and reranking scores, so the next few searches are slower. It also compacts the
+index.
+
 ## Settings
 
 | Setting                        | Default                            | Notes                                                                                                                                                      |
@@ -254,7 +272,9 @@ once after it loads, to catch up on changes made while Obsidian was closed. A
 reindex runs `qmd update`, which scans every collection in the index and not
 only the vault's, and then `qmd embed` for the vault's collection. Until the
 first index run in a vault has finished, a search answers "The vault is still
-being indexed for the first time."
+being indexed for the first time." Old versions of changed notes stay in the
+index until you run `qmd cleanup`: see
+[Cleaning up the index](#cleaning-up-the-index).
 
 The plugin creates the vault's collection when it is missing. It never removes,
 renames or edits a collection, so one is left behind when you change the
