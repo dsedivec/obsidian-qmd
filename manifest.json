@@ -1,7 +1,7 @@
 {
   "id": "dsedivec-qmd-search",
   "name": "QMD Search",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.12.2",
   "description": "Search this vault with QMD's hybrid search.",
   "author": "Dale Sedivec",
