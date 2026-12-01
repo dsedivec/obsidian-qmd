@@ -34,6 +34,25 @@ release is out, the command "BRAT: Plugins: Check for updates to all beta
 plugins and UPDATE" installs it. So does starting Obsidian, if BRAT's
 "Auto-update plugins at startup" setting is on.
 
+### Moving from the plugin ID `qmd-search`
+
+Release 0.1.0 had the plugin ID `qmd-search`, which a different plugin in
+Obsidian's community directory also has. Obsidian took QMD Search for an old
+version of that plugin, and its "Check for updates" replaced QMD Search with it.
+Later releases have the ID `dsedivec-qmd-search`. BRAT installs them in a folder
+of that name, beside the old one, and leaves the old one where it is. To move
+over:
+
+1. Have BRAT update the plugin, as above. The new release lands in
+   `.obsidian/plugins/dsedivec-qmd-search`, turned off.
+2. Copy `data.json` from `.obsidian/plugins/qmd-search` into the new folder. It
+   holds your settings, among them the name of the vault's QMD collection.
+   Without it, the new plugin starts from the default settings.
+3. In Settings → Community plugins, uninstall the old plugin: the one at version
+   0.1.0, or "QMD Semantic Search" if Obsidian has already replaced it. Do this
+   before the next step, so that the two never run at once.
+4. Turn on the new QMD Search.
+
 ## Building and installing from a checkout
 
 The plugin can also be built and installed from a checkout of this repository:
@@ -48,8 +67,8 @@ make install-plugin VAULT="/path/to/your vault"
 [prek][prek]. If you only want to build the plugin, `npm install` does in its
 place. `make build` typechecks the code and writes `main.js`.
 `make install-plugin` copies `main.js`, `manifest.json` and `styles.css` into
-the vault's `.obsidian/plugins/qmd-search` folder. It refuses a folder that is
-not a vault.
+the vault's `.obsidian/plugins/dsedivec-qmd-search` folder. It refuses a folder
+that is not a vault.
 
 It also refuses a vault that you have listed in `.protected-vaults`. That is a
 file of your own beside this README, which Git ignores, with one vault path a

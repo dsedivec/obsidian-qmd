@@ -54,7 +54,9 @@ describe("install-plugin", () => {
   }
   function installed(vault: string): boolean {
     return FILES.every((file) =>
-      existsSync(join(vault, ".obsidian", "plugins", "qmd-search", file)),
+      existsSync(
+        join(vault, ".obsidian", "plugins", "dsedivec-qmd-search", file),
+      ),
     );
   }
 
@@ -64,7 +66,7 @@ describe("install-plugin", () => {
     for (const file of FILES)
       expect(
         readFileSync(
-          join(vault, ".obsidian", "plugins", "qmd-search", file),
+          join(vault, ".obsidian", "plugins", "dsedivec-qmd-search", file),
           "utf8",
         ),
       ).toBe(`built ${file}`);

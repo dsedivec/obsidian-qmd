@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const PROTECTED_LIST = ".protected-vaults";
 const ALLOW = "--allow-protected";
-const PLUGIN_ID = "qmd-search";
+const PLUGIN_ID = "dsedivec-qmd-search";
 const FILES = ["main.js", "manifest.json", "styles.css"];
 const USAGE = `Usage: node scripts/install-plugin.mjs <vault path> [${ALLOW}]`;
 
